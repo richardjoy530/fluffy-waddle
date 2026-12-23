@@ -741,6 +741,11 @@ export const DOCS_ERROR_GROUPS: DocsErrorGroup[] = [
         text: "The account hasn't paid for anything yet, so it has no billing portal.",
       },
       {
+        code: 'BILLING_INVOICE_NOT_FOUND',
+        status: 404,
+        text: "No invoice of this account has that payment id: it is another account's, or the payment didn't go through.",
+      },
+      {
         code: 'BILLING_CUSTOMER_SHARED',
         status: 409,
         text: "The account shares a payment customer with another account, so its portal would show the other's billing. Contact support.",
