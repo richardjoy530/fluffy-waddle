@@ -104,7 +104,7 @@ WbsktClient wbskt(<span class="s">"greenhouse-sensor"</span>, <span class="s">"y
   <span class="k">if</span> (<span class="f">millis</span>() - last &lt; <span class="nm">60000</span>) <span class="k">return</span>;
   last = <span class="f">millis</span>();
   JsonDocument reading;
-  reading[<span class="s">"celsius"</span>] = <span class="f">readTemperature</span>();
+  reading[<span class="s">"celsius"</span>] = <span class="f">temperatureRead</span>();
   wbskt.<span class="f">send</span>(<span class="s">"temperature"</span>, reading);
 &#125;</pre><pre class="p2"><span class="k">using</span> Wbskt;
 
