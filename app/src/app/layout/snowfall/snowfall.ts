@@ -50,7 +50,7 @@ export class Snowfall {
       return;
     }
 
-    const dpr = window.devicePixelRatio || 1;
+    let dpr = window.devicePixelRatio || 1;
     const shapes = this.designs.map((branches, i) => this.drawCrystal(branches, i === 2, dpr));
     const flakes: Flake[] = [];
     let width = 0;
@@ -74,6 +74,8 @@ export class Snowfall {
     };
 
     const resize = (): void => {
+      // Browser zoom changes the pixel ratio, so the canvas is resized to stay sharp.
+      dpr = window.devicePixelRatio || 1;
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = width * dpr;
